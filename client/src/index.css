@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overscroll-behavior: none;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: #e8edf4;
+    background: #0f1419;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  label {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+@layer components {
+  /* Large tap-target button base */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg font-display font-semibold
+      min-h-[48px] px-5 py-3 text-sm tracking-wide uppercase transition-all duration-200 active:scale-[0.97]
+      touch-manipulation cursor-pointer;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-surface-950 hover:bg-accent-300 active:bg-accent-500
+      disabled:opacity-40 disabled:cursor-not-allowed shadow-glow;
+  }
+
+  .btn-secondary {
+    @apply btn bg-surface-800 text-accent border border-surface-700 hover:border-accent/30
+      active:bg-surface-700 disabled:opacity-40;
+  }
+
+  .btn-ghost {
+    @apply btn text-text-secondary hover:text-text-primary hover:bg-surface-800
+      active:bg-surface-700 disabled:opacity-40;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-red-600 active:bg-red-700
+      disabled:opacity-40 shadow-glow-danger;
+  }
+
+  /* Input fields */
+  .field-input {
+    @apply w-full rounded-lg border border-surface-700 bg-surface-800 px-4 py-3 text-base
+      font-body text-text-primary placeholder-text-muted
+      focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/20
+      min-h-[48px] transition-all;
+  }
+
+  .field-label {
+    @apply block text-xs font-display font-semibold text-text-secondary mb-1.5 uppercase tracking-wider;
+  }
+
+  /* Card surface */
+  .card {
+    @apply bg-surface-800 rounded-xl border border-surface-700;
+  }
+
+  /* Status pill */
+  .status-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-display font-semibold uppercase tracking-wider;
+  }
+
+  .status-ok {
+    @apply status-pill bg-accent/10 text-accent border border-accent/20;
+  }
+
+  .status-err {
+    @apply status-pill bg-danger/10 text-danger border border-danger/20;
+  }
+
+  .status-warn {
+    @apply status-pill bg-warn/10 text-warn border border-warn/20;
+  }
+
+  .status-idle {
+    @apply status-pill bg-surface-700 text-text-muted border border-surface-600;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply text-xs font-display font-bold text-text-muted uppercase tracking-[0.15em];
+  }
+}
+
+/* Pulsing ring animation for recording indicator */
+@keyframes ping-slow {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-ping-slow {
+  animation: ping-slow 1.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Glow pulse for mic button */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 71, 87, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 71, 87, 0.6);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 1.5s ease-in-out infinite;
+}
+
+/* Subtle entry animation */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.3s ease-out forwards;
+}
+
+/* Stagger children */
+.stagger-children > * {
+  opacity: 0;
+  animation: fade-up 0.3s ease-out forwards;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 360ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 420ms; }
+
+/* Safe area insets for iPhone notch / home indicator */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #243447;
+  border-radius: 4px;
+}
+
+/* Grid pattern overlay */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(36, 52, 71, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 52, 71, 0.3) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

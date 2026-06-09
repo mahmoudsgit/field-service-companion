@@ -1,0 +1,11 @@
+node_modules/
+client/node_modules/
+client/dist/
+data/
+.env
+*.tmp
+cookies*.txt
+*.bak*
+.claude/
+.agents/
+skills-lock.json
